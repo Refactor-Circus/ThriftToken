@@ -51,3 +51,8 @@ The Laravel macros are now registered by `RefactorCircus\ThriftToken\Domains\Int
 ### Changed
 
 - Requires PHP 8.5 or later.
+
+### Fixed
+
+- Composer no longer ignores `PKSA-4hy6-m98j-dz9f`, `PKSA-8qx3-n5y5-vvnd`: Packagist has corrected those advisories' version ranges, so the ignore entries are no longer needed.
+
