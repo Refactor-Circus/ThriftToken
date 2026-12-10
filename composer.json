@@ -12,10 +12,10 @@
     ],
     "require": {
         "php": "^8.5",
-        "illuminate/support": "^13.35",
-        "illuminate/container": "^13.35",
-        "illuminate/database": "^13.35",
-        "illuminate/http": "^13.35"
+        "illuminate/support": "^13.46",
+        "illuminate/container": "^13.46",
+        "illuminate/database": "^13.46",
+        "illuminate/http": "^13.46"
     },
     "require-dev": {
         "larastan/larastan": "^3.13",
