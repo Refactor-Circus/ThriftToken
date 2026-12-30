@@ -50,7 +50,6 @@ The Laravel macros are now registered by `RefactorCircus\ThriftToken\Domains\Int
 
 ### Changed
 
-- Development no longer uses Ringside, Ring Master or the shared `refactor-circus/standards` package: they are gone from `require-dev`, the Composer repositories and plugins, CI, `.gitignore` and the agent hooks, along with `ring-master.yml`. `AGENTS.md` keeps the workflow rules and points only at this package's own standards in `docs/agent/`.
 - Requires PHP 8.5 or later.
 
 ### Fixed
