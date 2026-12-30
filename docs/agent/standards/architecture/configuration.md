@@ -8,7 +8,6 @@ tags:
   - opt-in
   - framework-optional
 kind: architectural
-overrides: refactor-circus/standards
 reviewed_hash: 189202ea52eb
 ---
 # Configuration
