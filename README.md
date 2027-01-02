@@ -103,6 +103,19 @@ Code is grouped into domain modules under `src/Domains/`, namespace `RefactorCir
 
 `RefactorCircus\ThriftToken\ThriftToken`, `RefactorCircus\ThriftToken\Facades\ThriftToken`, `RefactorCircus\ThriftToken\ThriftTokenServiceProvider` and the base `RefactorCircus\ThriftToken\Exceptions\ThriftTokenException` stay at the package root. See [CHANGELOG](CHANGELOG.md) for the old to new class map.
 
+## Auditing and analytics
+
+With [Keystone](https://github.com/Refactor-Circus/Keystone) 4.1 or later installed, each `ThriftToken::encode()` and `decode()` fires action events. They are `ToonEncodingActionEvent`, then `ToonEncodedActionEvent` or `ToonEncodingFailedActionEvent`, and the same for decoding. They carry the length of the TOON, never the data. An exception still reaches the caller. ThriftToken does not require Keystone: without it no event is fired.
+
+| Flag | Config switch in `config/thrift-token.php` | Default | What it covers |
+|---|---|---|---|
+| `thrift-token.keen` | `audit.enabled` (`THRIFT_TOKEN_AUDIT_ENABLED`) | on | [Keen](https://github.com/Refactor-Circus/Keen) recording them in its audit log. One value for everyone |
+| `thrift-token.spotlight` | `spotlight.enabled` (`THRIFT_TOKEN_SPOTLIGHT_ENABLED`) | on | [Spotlight](https://github.com/Refactor-Circus/Spotlight) tracking the events in `spotlight.events`, for signed-in users |
+
+With [Laravel Pennant](https://laravel.com/docs/pennant) installed the flag decides and the config switch is only its starting value. Without it the config switch decides. Each does nothing until the package it is for is installed.
+
+Auditing writes a row each time, and so does tracking. An application that encodes on every request or agent step may want to turn one or both off.
+
 ## Testing
 
 ```bash

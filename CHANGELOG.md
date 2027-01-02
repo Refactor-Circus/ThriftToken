@@ -2,6 +2,10 @@
 
 ## [Unreleased](https://github.com/Refactor-Circus/ThriftToken/commits/main)
 
+### Added
+
+- With Keystone 4.1 installed, each encode and decode fires starting, finished and failed action events. Keen records them behind the `thrift-token.keen` feature (`THRIFT_TOKEN_AUDIT_ENABLED`) and Spotlight tracks them behind `thrift-token.spotlight` (`THRIFT_TOKEN_SPOTLIGHT_ENABLED`), both on by default. ThriftToken requires none of the three, and nothing changes without them.
+
 ### Breaking
 
 - Moved to the Refactor Circus organisation: the package is now `refactor-circus/thrift-token` with the PHP namespace `RefactorCircus\ThriftToken` (it was `jayi/toon` and `JayI\Toon`). Update `composer.json` requirements and `use` statements. Old class names are not kept as aliases, so stored values written under them - polymorphic `*_type` columns, audit subjects, Pennant feature names - need updating to the new names.

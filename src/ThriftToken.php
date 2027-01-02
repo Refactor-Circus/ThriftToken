@@ -2,12 +2,21 @@
 
 namespace RefactorCircus\ThriftToken;
 
+use Closure;
 use Illuminate\Container\Container;
 use RefactorCircus\ThriftToken\Domains\Decoding\Data\DecoderOptions;
+use RefactorCircus\ThriftToken\Domains\Decoding\Events\ToonDecodedActionEvent;
+use RefactorCircus\ThriftToken\Domains\Decoding\Events\ToonDecodingActionEvent;
+use RefactorCircus\ThriftToken\Domains\Decoding\Events\ToonDecodingFailedActionEvent;
 use RefactorCircus\ThriftToken\Domains\Decoding\Support\ToonDecoder;
 use RefactorCircus\ThriftToken\Domains\Encoding\Data\EncoderOptions;
 use RefactorCircus\ThriftToken\Domains\Encoding\Enums\Delimiter;
+use RefactorCircus\ThriftToken\Domains\Encoding\Events\ToonEncodedActionEvent;
+use RefactorCircus\ThriftToken\Domains\Encoding\Events\ToonEncodingActionEvent;
+use RefactorCircus\ThriftToken\Domains\Encoding\Events\ToonEncodingFailedActionEvent;
 use RefactorCircus\ThriftToken\Domains\Encoding\Support\ToonEncoder;
+use RefactorCircus\ThriftToken\Support\Suite;
+use Throwable;
 
 /**
  * TOON (Token-Oriented Object Notation) encoder and decoder.
@@ -29,7 +38,23 @@ class ThriftToken
     {
         $encoder = new ToonEncoder($options ?? self::defaultEncoderOptions());
 
-        return $encoder->encode($data);
+        if (! Suite::announces()) {
+            return $encoder->encode($data);
+        }
+
+        self::announce(fn () => ToonEncodingActionEvent::dispatch());
+
+        try {
+            $toon = $encoder->encode($data);
+        } catch (Throwable $exception) {
+            ToonEncodingFailedActionEvent::dispatch($exception);
+
+            throw $exception;
+        }
+
+        self::announce(fn () => ToonEncodedActionEvent::dispatch(mb_strlen($toon)));
+
+        return $toon;
     }
 
     /**
@@ -82,7 +107,41 @@ class ThriftToken
     {
         $decoder = new ToonDecoder($options ?? self::defaultDecoderOptions());
 
-        return $decoder->decode($toon);
+        if (! Suite::announces()) {
+            return $decoder->decode($toon);
+        }
+
+        $characters = mb_strlen($toon);
+
+        self::announce(fn () => ToonDecodingActionEvent::dispatch($characters));
+
+        try {
+            $data = $decoder->decode($toon);
+        } catch (Throwable $exception) {
+            ToonDecodingFailedActionEvent::dispatch($exception, $characters);
+
+            throw $exception;
+        }
+
+        self::announce(fn () => ToonDecodedActionEvent::dispatch($characters));
+
+        return $data;
+    }
+
+    /**
+     * Fire an action event. Encoding and decoding need nothing but their
+     * input, so a listener that fails, such as an audit log that cannot reach
+     * the database, is reported and does not stop them.
+     *
+     * @param  Closure(): mixed  $dispatch
+     */
+    private static function announce(Closure $dispatch): void
+    {
+        try {
+            $dispatch();
+        } catch (Throwable $exception) {
+            report($exception);
+        }
     }
 
     /**

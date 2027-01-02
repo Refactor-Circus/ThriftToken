@@ -23,7 +23,13 @@
         "laravel/pint": "^1.32.1",
         "orchestra/testbench": "^11.3",
         "pestphp/pest": "^5.3.1",
-        "pestphp/pest-plugin-laravel": "^5.0.1"
+        "pestphp/pest-plugin-laravel": "^5.0.1",
+        "refactor-circus/keen": "^4.1",
+        "refactor-circus/keystone": "^4.1"
+    },
+    "suggest": {
+        "refactor-circus/keen": "Audit what the package does (needs Keystone 4.1)",
+        "refactor-circus/spotlight": "Track what the package does in your analytics (needs Keystone 4.1)"
     },
     "autoload": {
         "psr-4": {
@@ -76,5 +82,14 @@
     },
     "minimum-stability": "dev",
     "prefer-stable": true,
-    "repositories": []
+    "repositories": [
+        {
+            "type": "vcs",
+            "url": "https://github.com/Refactor-Circus/Keen.git"
+        },
+        {
+            "type": "vcs",
+            "url": "https://github.com/Refactor-Circus/Keystone.git"
+        }
+    ]
 }

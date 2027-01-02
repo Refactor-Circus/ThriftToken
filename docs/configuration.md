@@ -38,6 +38,16 @@ return [
 
 Set via the `THRIFT_TOKEN_PAO_OUTPUT` environment variable or directly in the config file.
 
+### Auditing and Analytics
+
+| Key | Default | Description |
+|-----|---------|-------------|
+| `audit.enabled` | `true` (`THRIFT_TOKEN_AUDIT_ENABLED`) | Keen recording each encode and decode; the starting value of the `thrift-token.keen` flag |
+| `spotlight.enabled` | `true` (`THRIFT_TOKEN_SPOTLIGHT_ENABLED`) | Spotlight tracking them for signed-in users; the starting value of the `thrift-token.spotlight` flag |
+| `spotlight.events` | both finished events | The events to track, by class, and their names |
+
+They do nothing without Keystone 4.1 and the package each is for. See [Auditing and analytics](../README.md#auditing-and-analytics).
+
 ## Runtime Override
 
 Config values provide defaults. You can always override per-call by passing an options object:

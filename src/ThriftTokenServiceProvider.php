@@ -4,6 +4,7 @@ namespace RefactorCircus\ThriftToken;
 
 use Illuminate\Support\ServiceProvider;
 use RefactorCircus\ThriftToken\Domains\DomainServiceProvider;
+use RefactorCircus\ThriftToken\Support\Suite;
 
 /**
  * Registers TOON configuration and the package's domains with Laravel.
@@ -18,6 +19,8 @@ class ThriftTokenServiceProvider extends ServiceProvider
         $this->mergeConfigFrom(__DIR__.'/../config/thrift-token.php', 'thrift-token');
 
         $this->app->register(DomainServiceProvider::class);
+
+        Suite::register($this->app);
     }
 
     public function boot(): void
